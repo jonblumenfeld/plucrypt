@@ -1,0 +1,8 @@
+{
+  "name": "plucrypt",
+  "version": "0.1.0",
+  "description": "A homophonic substitution cipher built on produce PLU codes",
+  "main": "plu-cipher.js",
+  "scripts": { "test": "node test.js" },
+  "private": true
+}
