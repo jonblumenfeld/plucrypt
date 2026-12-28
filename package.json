@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "A homophonic substitution cipher built on produce PLU codes",
   "main": "plu-cipher.js",
-  "scripts": { "test": "node test.js" },
-  "private": true
+  "scripts": {
+    "test": "node test.js"
+  },
+  "private": true,
+  "license": "MIT",
+  "repository": "github:jonblumenfeld/plucrypt",
+  "files": [
+    "plu-cipher.js",
+    "plucrypt-widget.js"
+  ]
 }

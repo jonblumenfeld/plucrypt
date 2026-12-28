@@ -34,6 +34,18 @@ PLU.decrypt(secret); // "MEET ME AT NOON."
 
 In a browser, load the file with a script tag and use `window.PLUCipher`.
 
+## Browser Widget
+
+`plucrypt-widget.js` is a drop-in encoder and decoder. It fills any element with the id `plucrypt-tool`, and everything runs in the visitor's browser.
+
+```html
+<div id="plucrypt-tool"></div>
+<script src="https://cdn.jsdelivr.net/gh/jonblumenfeld/plucrypt@main/plu-cipher.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/jonblumenfeld/plucrypt@main/plucrypt-widget.js"></script>
+```
+
+For a live site, replace `@main` with a commit hash or tag so a later change to this repo cannot alter your page.
+
 ## Options
 
 ```js
@@ -74,7 +86,7 @@ Any table you leave out falls back to the default. A code assigned to two symbol
 
 - **Uppercase only.** The cipher has no case, so decrypted text comes back in capitals.
 - **No digits.** Spell numbers out. Strict mode throws rather than dropping them silently.
-- **No key.** Security rests on keeping the codebook private. Anyone holding this file can decode.
+- **No key.** The codebook is the only secret, and this repo is public. Anyone can decode. Build your own tables with `createCipher` if you want a private variant.
 - **U is thin.** Only two produce codes start with U, so it repeats more than it should.
 
 ## Tests
@@ -88,3 +100,7 @@ Round trips every option combination across several sample messages.
 ## Data
 
 Codes were checked against the open [ankane/plu](https://github.com/ankane/plu) dataset. It may lag the live [IFPS database](https://www.ifpsglobal.com/plu-codes-search), so verify before relying on any single code.
+
+## License
+
+[MIT](LICENSE)
