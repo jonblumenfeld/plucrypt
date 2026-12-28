@@ -3,8 +3,9 @@
  * A drop-in encoder and decoder for the PLU cipher.
  *
  * Load plu-cipher.js first, then this file, after an element with the id
- * "plucrypt-tool". The widget fills that element. Everything runs in the
- * browser; nothing the visitor types is sent anywhere.
+ * "plucrypt-tool". The widget fills that element, or wires up the form
+ * already inside it. Everything runs in the browser; nothing the visitor
+ * types is sent anywhere.
  */
 (function () {
   "use strict";
@@ -49,13 +50,17 @@
       return;
     }
 
-    if (!document.getElementById("plucrypt-style")) {
-      var style = document.createElement("style");
-      style.id = "plucrypt-style";
-      style.textContent = CSS;
-      document.head.appendChild(style);
+    // A page may ship its own form markup and styling inside the element.
+    // When it does, wire that up and leave the page's design alone.
+    if (!box.querySelector("#plu-in")) {
+      if (!document.getElementById("plucrypt-style")) {
+        var style = document.createElement("style");
+        style.id = "plucrypt-style";
+        style.textContent = CSS;
+        document.head.appendChild(style);
+      }
+      box.innerHTML = HTML;
     }
-    box.innerHTML = HTML;
     box.setAttribute("data-plucrypt", "ready");
 
     function el(id) { return document.getElementById(id); }

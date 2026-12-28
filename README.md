@@ -44,6 +44,8 @@ In a browser, load the file with a script tag and use `window.PLUCipher`.
 <script src="https://cdn.jsdelivr.net/gh/jonblumenfeld/plucrypt@main/plucrypt-widget.js"></script>
 ```
 
+To style it yourself, put your own form markup and CSS inside the element, using the same ids the widget creates (`plu-in`, `plu-out`, `plu-encode`, `plu-decode`, `plu-hide`, `plu-status`, `plu-copy`, `plu-swap`). The widget then wires up your markup and leaves your design alone.
+
 For a live site, replace `@main` with a commit hash or tag so a later change to this repo cannot alter your page.
 
 ## Options
